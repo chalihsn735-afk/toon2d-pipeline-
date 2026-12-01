@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.cache/
+.models/
+chunks/
+stills/
+*.mp4
+plan.json

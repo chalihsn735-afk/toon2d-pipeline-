@@ -1,0 +1,83 @@
+name: Render Toon2D Short
+
+on:
+  push:
+    branches: [ main, master ]
+    paths:
+      - 'projects/**'
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 'Project folder name inside projects/'
+        required: true
+        default: 'burj-plan'
+      duration:
+        description: 'Duration in seconds (only used if voice.wav is missing)'
+        required: false
+        default: '10'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+          cache-dependency-path: 'engine/requirements.txt'
+
+      - name: Install dependencies (CPU-only)
+        run: |
+          python -m pip install --upgrade pip
+          pip install skia-python numpy imageio-ffmpeg Pillow
+          python engine/t2d.py doctor
+
+      - name: Detect target project
+        id: target
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            PROJ="${{ github.event.inputs.project }}"
+          else
+            CHANGED=$(git diff --name-only HEAD~1 HEAD -- projects/ 2>/dev/null | head -n 1 || true)
+            if [ -n "$CHANGED" ]; then
+              PROJ=$(echo "$CHANGED" | cut -d'/' -f2)
+            else
+              PROJ="burj-plan"
+            fi
+          fi
+          echo "project=$PROJ" >> "$GITHUB_OUTPUT"
+          echo "Rendering project: $PROJ"
+
+      - name: Prepare timings (if missing)
+        run: |
+          PROJ_DIR="$GITHUB_WORKSPACE/projects/${{ steps.target.outputs.project }}"
+          if [ ! -f "$PROJ_DIR/words.json" ]; then
+            if [ -f "$PROJ_DIR/voice.wav" ]; then
+              python engine/t2d.py words "$PROJ_DIR" --offline
+            else
+              DUR="${{ github.event.inputs.duration || '10' }}"
+              python engine/t2d.py silent "$PROJ_DIR" --script "$PROJ_DIR/script.txt" --duration "$DUR"
+            fi
+          else
+            echo "Using existing words.json"
+          fi
+
+      - name: Plan & Render video
+        run: |
+          PROJ_DIR="$GITHUB_WORKSPACE/projects/${{ steps.target.outputs.project }}"
+          python engine/t2d.py plan "$PROJ_DIR"
+          python engine/t2d.py render "$PROJ_DIR" --workers 4 --budget 600
+          python engine/t2d.py join "$PROJ_DIR"
+          python engine/t2d.py check "$PROJ_DIR" || true
+
+      - name: Upload final.mp4
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.target.outputs.project }}-video
+          path: projects/${{ steps.target.outputs.project }}/final.mp4
+          if-no-files-found: error

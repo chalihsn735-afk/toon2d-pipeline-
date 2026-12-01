@@ -1,0 +1,142 @@
+{
+  "title": "Burj Khalifa Plan",
+  "fps": 30,
+  "end_pad": 0.62,
+  "lowercase": true,
+  "_words": "0 Two 1 guys. 2 One 3 plan. 4 Burj 5 Khalifa. 6 Ali 7 said 8 we 9 climb 10 it 11 this 12 Friday. 13 Zain 14 pulled 15 out 16 a 17 rope. 18 Nobody 19 asked 20 how 21 tall 22 eight 23 hundred 24 meters 25 is.",
+  "scenes": [
+    {
+      "id": "hook",
+      "start_word": 0,
+      "set": "street",
+      "mood": "day",
+      "cast": [
+        {
+          "id": "ali",
+          "type": "worker",
+          "x": 380,
+          "y": 1680,
+          "scale": 1.1,
+          "z": 1.0,
+          "face": 0.35,
+          "dir": 1,
+          "pose": "point",
+          "expr": "smug"
+        },
+        {
+          "id": "zain",
+          "type": "kid",
+          "x": 700,
+          "y": 1700,
+          "scale": 1.0,
+          "z": 1.0,
+          "face": -0.3,
+          "dir": -1,
+          "pose": "think",
+          "expr": "shocked"
+        }
+      ],
+      "keys": [
+        {"w": 0, "frame": [300, 850, 480]},
+        {"w": 2, "frame": "two"},
+        {"w": 4, "frame": [540, 900, 1100]},
+        {"w": 6, "frame": "ali"},
+        {"w": 9, "frame": [540, 1300, 1600]},
+        {"w": 12, "frame": "ali:face"}
+      ],
+      "acts": [
+        {"w": 0, "who": "ali", "pose": "point", "expr": "smug"},
+        {"w": 2, "who": "zain", "expr": "shocked"},
+        {"w": 6, "who": "ali", "pose": "cheer", "expr": "laughing"},
+        {"w": 9, "who": "ali", "pose": "hips", "expr": "smug"},
+        {"w": 12, "who": "ali", "expr": "deadpan"}
+      ]
+    },
+    {
+      "id": "rope",
+      "start_word": 13,
+      "set": "street",
+      "mood": "night",
+      "cast": [
+        {
+          "id": "zain",
+          "type": "kid",
+          "x": 460,
+          "y": 1680,
+          "scale": 1.05,
+          "z": 1.0,
+          "face": 0.2,
+          "dir": 1,
+          "pose": "hold",
+          "expr": "sly"
+        },
+        {
+          "id": "ali",
+          "type": "worker",
+          "x": 650,
+          "y": 1710,
+          "scale": 1.1,
+          "z": 0.98,
+          "face": -0.3,
+          "dir": -1,
+          "pose": "shocked",
+          "expr": "shocked"
+        }
+      ],
+      "keys": [
+        {"w": 13, "frame": [540, 1050, 1400]},
+        {"w": 15, "frame": "zain"},
+        {"w": 17, "frame": "zain:face"}
+      ],
+      "acts": [
+        {"w": 13, "who": "zain", "hold": "sign:ROPE", "pose": "hold", "expr": "sly"},
+        {"w": 15, "who": "ali",  "expr": "shocked"},
+        {"w": 17, "who": "zain", "expr": "smug"}
+      ]
+    },
+    {
+      "id": "punchline",
+      "start_word": 18,
+      "set": "street",
+      "mood": "golden",
+      "calm": true,
+      "cast": [
+        {
+          "id": "ali",
+          "type": "worker",
+          "x": 400,
+          "y": 1690,
+          "scale": 1.1,
+          "z": 1.0,
+          "face": 0.1,
+          "dir": 1,
+          "pose": "shrug",
+          "expr": "deadpan"
+        },
+        {
+          "id": "zain",
+          "type": "kid",
+          "x": 680,
+          "y": 1710,
+          "scale": 1.0,
+          "z": 1.0,
+          "face": -0.1,
+          "dir": -1,
+          "pose": "shrug",
+          "expr": "scared"
+        }
+      ],
+      "keys": [
+        {"w": 18, "frame": "two"},
+        {"w": 21, "frame": [540, 1200, 700]},
+        {"w": 24, "frame": [540, 1050, 820]}
+      ],
+      "acts": [
+        {"w": 18, "who": "ali",  "pose": "shrug", "expr": "deadpan"},
+        {"w": 18, "who": "zain", "pose": "shrug", "expr": "scared"},
+        {"w": 21, "who": "zain", "expr": "shocked"},
+        {"w": 24, "who": "ali",  "expr": "laughing"}
+      ]
+    }
+  ]
+}
