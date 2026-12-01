@@ -656,8 +656,8 @@ def balcony(mood, tnt_on_floor=False, tnt_lit=False):
     E = []
 
     def sky_p(cv):
-        sk.sky(cv, m, sun=(840, 380) if mood in ('day', 'sunset', 'dawn', 'golden') else None,
-               moon=(840, 380) if night else None, stars=70 if night else 0)
+        sk.sky(cv, m, sun=(840, 380, 65) if mood in ('day', 'sunset', 'dawn', 'golden') else None,
+               moon=(840, 380, 48) if night else None, stars=70 if night else 0)
 
     def far_city(cv):
         rr = rng(17)
