@@ -717,10 +717,12 @@ def balcony(mood, tnt_on_floor=False, tnt_lit=False):
             pr.tnt(cv, 540, 1690, s=1.05, lit=tnt_lit)
 
     def lights_deck(cv, mm):
+        sk.draw_emitters(cv, [e for e in E if 'pos' not in e], mm, night)
         if night:
             for e in E:
-                halo(cv, *e['pos'], 160, mm['key'], 0.35)
-                cv.drawCircle(*e['pos'], 20, fill('#fff0b0'))
+                if 'pos' in e:
+                    halo(cv, *e['pos'], 160, mm['key'], 0.35)
+                    cv.drawCircle(*e['pos'], 20, fill('#fff0b0'))
         if tnt_on_floor and tnt_lit:
             halo(cv, 556, 1604, 110, '#ff8a24', 0.45)
 
