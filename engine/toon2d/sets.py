@@ -648,10 +648,101 @@ def town_top(mood):
     ], dict(center=(cx, cy))
 
 
+def balcony(mood, tnt_on_floor=False, tnt_lit=False):
+    """High-rise apartment balcony overlooking a city skyline."""
+    from . import props as pr
+    m = MOODS[mood]
+    night = mood in NIGHTLIKE
+    E = []
+
+    def sky_p(cv):
+        sk.sky(cv, m, sun=(840, 380) if mood in ('day', 'sunset', 'dawn', 'golden') else None,
+               moon=(840, 380) if night else None, stars=70 if night else 0)
+
+    def far_city(cv):
+        rr = rng(17)
+        towers = [(-380, 760, 220), (-140, 620, 200), (80, 690, 240), (350, 520, 210),
+                  (590, 640, 230), (850, 580, 250), (1120, 700, 220)]
+        for bx, top, bw in towers:
+            col = mix('#6a7ca8', m['fog'], 0.45)
+            cv.drawRect(skia.Rect.MakeXYWH(bx, top, bw, 1500 - top), fill(col))
+            for wy in range(top + 40, 1380, 48):
+                for wx in range(bx + 26, bx + bw - 30, 38):
+                    if rr.random() < (0.55 if night else 0.25):
+                        wcol = '#ffd87a' if night else shade(col, 0.22)
+                        cv.drawRect(skia.Rect.MakeXYWH(wx, wy, 18, 26), fill(wcol, 0.85 if night else 0.5))
+
+    def mid_city(cv):
+        rr = rng(42)
+        blocks = [(-400, 920, 320, '#5a6382'), (-50, 840, 300, '#6a5d7a'),
+                  (280, 890, 340, '#4f6478'), (660, 810, 320, '#625978'), (1010, 900, 350, '#54617a')]
+        for bx, top, bw, bcol in blocks:
+            cv.drawRect(skia.Rect.MakeXYWH(bx, top, bw, 1750 - top), fill(bcol))
+            cv.drawRect(skia.Rect.MakeXYWH(bx, top, bw, 1750 - top), ink(3))
+            for wy in range(top + 35, 1480, 58):
+                for wx in range(bx + 32, bx + bw - 42, 48):
+                    lit_w = night and rr.random() < 0.5
+                    cv.drawRect(skia.Rect.MakeXYWH(wx, wy, 24, 34),
+                                fill('#ffcf66' if lit_w else shade(bcol, -0.25)))
+
+    def deck(cv):
+        # terrace floor (y 1500..2150)
+        floor_quad = [(-420, 1500), (1500, 1500), (1650, 2150), (-570, 2150)]
+        cv.drawPath(path_poly(floor_quad), fill('#c8b8a2'))
+        # tile lines in perspective
+        for k in range(1, 9):
+            yy = 1500 + k * 72
+            cv.drawLine(-480, yy, 1560, yy, stroke('#968470', 3))
+        for gx in range(-360, 1500, 150):
+            cv.drawLine(gx, 1500, gx + (gx - 540) * 0.25, 2150, stroke('#968470', 3))
+        # left apartment wall & sliding door
+        cv.drawRect(skia.Rect.MakeXYWH(-420, -200, 560, 1730), fill('#d8a878'))
+        cv.drawRect(skia.Rect.MakeXYWH(-420, -200, 560, 1730), ink(5))
+        sk.door(cv, -160, 920, 210, 580, col='#7a4a3a', glass=True, E=E, lit=night)
+        # wall sconce
+        cv.drawCircle(95, 1020, 18, fill('#ffdf88' if night else '#e8d8b8'))
+        cv.drawCircle(95, 1020, 18, ink(3))
+        E.append({'kind': 'point', 'pos': (95, 1020)})
+        # balcony iron railing across the drop (y 1240..1505)
+        cv.drawRect(skia.Rect.MakeXYWH(140, 1480, 1400, 30), fill('#6a626e'))
+        cv.drawRect(skia.Rect.MakeXYWH(140, 1480, 1400, 30), ink(4))
+        for rx in range(170, 1480, 55):
+            cv.drawLine(rx, 1245, rx, 1485, stroke('#2f2a36', 8))
+        cv.drawRect(skia.Rect.MakeXYWH(130, 1230, 1420, 24), fill('#3d3644'))
+        cv.drawRect(skia.Rect.MakeXYWH(130, 1230, 1420, 24), ink(4))
+        # props on balcony
+        sk.plant_pot(cv, 210, 1545, s=1.05)
+        sk.crate(cv, 890, 1410, 150, 140, col='#a8723e', label='SUPPLIES')
+        if tnt_on_floor:
+            pr.tnt(cv, 540, 1690, s=1.05, lit=tnt_lit)
+
+    def lights_deck(cv, mm):
+        if night:
+            for e in E:
+                halo(cv, *e['pos'], 160, mm['key'], 0.35)
+                cv.drawCircle(*e['pos'], 20, fill('#fff0b0'))
+        if tnt_on_floor and tnt_lit:
+            halo(cv, 556, 1604, 110, '#ff8a24', 0.45)
+
+    def near_fg(cv):
+        # blurred foreground pillar on far right edge
+        cv.drawRect(skia.Rect.MakeXYWH(1020, -200, 260, 2300), fill('#4a3c4e'))
+        sk.foliage(cv, 1020, 1820, 150, col='#3c7a38', seed=5)
+
+    return [
+        ('sky', 30.0, sky_p, dict(grade=False)),
+        ('far', 6.0, far_city, dict()),
+        ('mid', 2.5, mid_city, dict()),
+        ('deck', 1.0, deck, dict(lights=lights_deck)),
+        ('near', 0.58, near_fg, dict(blur=10)),
+    ], dict(ground_y=1680, center=(540, 1120))
+
+
 REGISTRY = {
     'kitchen': kitchen,
     'shop_counter': shop_counter,
     'town_top': town_top,
+    'balcony': balcony,
 }
 
 

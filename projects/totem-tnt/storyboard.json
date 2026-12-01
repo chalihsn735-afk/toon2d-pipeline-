@@ -1,0 +1,184 @@
+{
+  "title": "Totem of Undying on Balcony",
+  "fps": 30,
+  "end_pad": 0.63,
+  "lowercase": true,
+  "_words": "0:Two 1:friends 2:stood 3:on 4:a 5:high 6:balcony. 7:Suddenly, 8:someone 9:threw 10:a 11:lit 12:TNT! 13:The 14:fuse 15:hissed 16:in 17:the 18:dark. 19:BOOM! 20:The 21:whole 22:balcony 23:shook. 24:Wait, 25:we 26:both 27:held 28:a 29:Totem 30:of 31:Undying. 32:The 33:golden 34:totems 35:flashed 36:and 37:saved 38:us 39:both.",
+  "scenes": [
+    {
+      "id": "setup",
+      "start_word": 0,
+      "set": "balcony",
+      "mood": "day",
+      "cast": [
+        {
+          "id": "p1",
+          "type": "worker",
+          "x": 360,
+          "y": 1680,
+          "scale": 1.1,
+          "z": 1.0,
+          "face": 0.35,
+          "dir": 1,
+          "pose": "stand",
+          "expr": "happy",
+          "hold": "totem"
+        },
+        {
+          "id": "p2",
+          "type": "kid",
+          "x": 720,
+          "y": 1700,
+          "scale": 1.05,
+          "z": 1.0,
+          "face": -0.35,
+          "dir": -1,
+          "pose": "stand",
+          "expr": "smug",
+          "hold": "totem"
+        }
+      ],
+      "keys": [
+        {"w": 0, "frame": [440, 1280, 620]},
+        {"w": 2, "frame": "two"},
+        {"w": 5, "frame": [540, 1120, 1650]}
+      ],
+      "acts": [
+        {"w": 0, "who": "p1", "pose": "hold", "hold": "totem"},
+        {"w": 2, "who": "p2", "pose": "hold", "hold": "totem"}
+      ]
+    },
+    {
+      "id": "tnt_drop",
+      "start_word": 7,
+      "set": "balcony",
+      "set_args": {"tnt_on_floor": true, "tnt_lit": true},
+      "mood": "night",
+      "cast": [
+        {
+          "id": "p1",
+          "type": "worker",
+          "x": 340,
+          "y": 1680,
+          "scale": 1.1,
+          "z": 1.0,
+          "face": 0.4,
+          "dir": 1,
+          "pose": "shrug",
+          "expr": "shocked"
+        },
+        {
+          "id": "p2",
+          "type": "kid",
+          "x": 740,
+          "y": 1700,
+          "scale": 1.05,
+          "z": 1.0,
+          "face": -0.4,
+          "dir": -1,
+          "pose": "shrug",
+          "expr": "scared"
+        }
+      ],
+      "keys": [
+        {"w": 7, "frame": "two"},
+        {"w": 11, "frame": [540, 1600, 680]},
+        {"w": 14, "frame": "p1:face"},
+        {"w": 17, "frame": "p2:face"}
+      ],
+      "acts": [
+        {"w": 7, "who": "p1", "expr": "shocked", "look": [0.4, 0.8]},
+        {"w": 7, "who": "p2", "expr": "scared", "look": [-0.4, 0.8]},
+        {"w": 14, "who": "p1", "expr": "scared"}
+      ]
+    },
+    {
+      "id": "blast_totem",
+      "start_word": 19,
+      "set": "balcony",
+      "mood": "golden",
+      "calm": true,
+      "bloom": 0.75,
+      "cast": [
+        {
+          "id": "p1",
+          "type": "worker",
+          "x": 360,
+          "y": 1680,
+          "scale": 1.1,
+          "z": 1.0,
+          "face": 0.3,
+          "dir": 1,
+          "pose": "hold",
+          "expr": "shocked",
+          "hold": "totem:glow"
+        },
+        {
+          "id": "p2",
+          "type": "kid",
+          "x": 720,
+          "y": 1700,
+          "scale": 1.05,
+          "z": 1.0,
+          "face": -0.3,
+          "dir": -1,
+          "pose": "hold",
+          "expr": "shocked",
+          "hold": "totem:glow"
+        }
+      ],
+      "keys": [
+        {"w": 19, "frame": [540, 1200, 1450], "roll": 3.0},
+        {"w": 24, "frame": "two", "roll": 0.0},
+        {"w": 28, "frame": [430, 1260, 720]}
+      ],
+      "acts": [
+        {"w": 24, "who": "p1", "expr": "smug", "hold": "totem:glow"},
+        {"w": 24, "who": "p2", "expr": "happy", "hold": "totem:glow"}
+      ]
+    },
+    {
+      "id": "ending",
+      "start_word": 32,
+      "set": "balcony",
+      "mood": "sunset",
+      "calm": true,
+      "cast": [
+        {
+          "id": "p1",
+          "type": "worker",
+          "x": 370,
+          "y": 1680,
+          "scale": 1.1,
+          "z": 1.0,
+          "face": 0.25,
+          "dir": 1,
+          "pose": "cheer",
+          "expr": "laughing",
+          "hold": "totem"
+        },
+        {
+          "id": "p2",
+          "type": "kid",
+          "x": 710,
+          "y": 1700,
+          "scale": 1.05,
+          "z": 1.0,
+          "face": -0.25,
+          "dir": -1,
+          "pose": "cheer",
+          "expr": "laughing",
+          "hold": "totem"
+        }
+      ],
+      "keys": [
+        {"w": 32, "frame": "two"},
+        {"w": 36, "frame": [540, 1180, 1150]}
+      ],
+      "acts": [
+        {"w": 35, "who": "p1", "pose": "cheer", "expr": "laughing"},
+        {"w": 35, "who": "p2", "pose": "cheer", "expr": "laughing"}
+      ]
+    }
+  ]
+}

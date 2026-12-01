@@ -49,6 +49,12 @@ def hold_fn(name):
     if name.startswith('newspaper:'):
         hl = name.split(':', 1)[1].replace('|', '\n')
         return lambda cv, t, md: pr.newspaper(cv, 0, -160, s=0.45, headline=hl)
+    if name in ('totem', 'totem:glow'):
+        glow = (name == 'totem:glow')
+        return lambda cv, t, md: pr.totem(cv, 0, -35, s=0.85, glow=glow)
+    if name in ('tnt', 'tnt:lit'):
+        lit = (name == 'tnt:lit')
+        return lambda cv, t, md: pr.tnt(cv, 0, -40, s=0.75, lit=lit)
     return None
 
 

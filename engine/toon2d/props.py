@@ -164,3 +164,58 @@ def cross_section(cv, x, y, w, h, layers=(('#6ab04a', 0.1), ('#8a5a3a', 0.35), (
 def calendar_page(cv, x, y, month, day, s=1.0):
     from .setkit import calendar
     calendar(cv, x - 110 * s, y - 140 * s, 220 * s, 280 * s, month, day)
+
+
+def totem(cv, x, y, s=1.0, glow=False):
+    """Golden Totem of Undying idol with emerald eyes and optional activation aura."""
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    if glow:
+        for r, a in ((135, 0.25), (95, 0.45), (65, 0.7)):
+            cv.drawCircle(0, -10, r, fill('#ffe866', a))
+    # outstretched arms/wings
+    wings = rrect(-66, -24, 132, 34, 8)
+    cv.drawPath(wings, fill('#e8b228')); cv.drawPath(wings, ink(4))
+    # torso
+    body = rrect(-30, -28, 60, 88, 10)
+    cv.drawPath(body, fill('#f7cb45')); cv.drawPath(body, ink(4))
+    # crossed chest fold
+    cv.drawPath(rrect(-22, 6, 44, 24, 6), fill('#d99b1e'))
+    cv.drawPath(rrect(-22, 6, 44, 24, 6), ink(3))
+    # head
+    head = rrect(-34, -76, 68, 54, 10)
+    cv.drawPath(head, fill('#ffd754')); cv.drawPath(head, ink(4))
+    # brow ridge
+    cv.drawRect(skia.Rect.MakeXYWH(-28, -58, 56, 8), fill('#c88a18'))
+    # emerald eyes
+    for ex in (-14, 14):
+        cv.drawCircle(ex, -46, 7, fill('#22d86e'))
+        cv.drawCircle(ex, -46, 7, ink(2.5))
+        cv.drawCircle(ex - 2, -48, 2.2, fill('#b8ffcf'))
+    # nose/mouth block
+    cv.drawPath(rrect(-7, -38, 14, 12, 3), fill('#d99b1e'))
+    cv.drawPath(rrect(-7, -38, 14, 12, 3), ink(2.5))
+    cv.restore()
+
+
+def tnt(cv, x, y, s=1.0, lit=False):
+    """Red & white TNT block with fuse (sparking when lit=True)."""
+    cv.save(); cv.translate(x, y); cv.scale(s, s)
+    # fuse
+    cv.drawLine(0, -56, 14, -84, stroke('#3a2c24', 5))
+    if lit:
+        cv.drawCircle(16, -86, 20, fill('#ff7a1a', 0.45))
+        cv.drawCircle(16, -86, 11, fill('#ffe854'))
+    # main block
+    box = rrect(-54, -56, 108, 112, 8)
+    cv.drawPath(box, fill('#d93829'))
+    # vertical plank lines
+    for dx in (-26, 0, 26):
+        cv.drawLine(dx, -54, dx, 54, stroke('#9c2218', 3))
+    # white middle band
+    cv.drawRect(skia.Rect.MakeXYWH(-54, -22, 108, 44), fill('#f5f0e6'))
+    cv.drawLine(-54, -22, 54, -22, ink(3))
+    cv.drawLine(-54, 22, 54, 22, ink(3))
+    cv.drawPath(box, ink(4.5))
+    draw_text(cv, 'TNT', 0, 11, 34, '#1e1620')
+    cv.restore()
+
