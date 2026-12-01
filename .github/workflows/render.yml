@@ -5,6 +5,7 @@ on:
     branches: [ main, master ]
     paths:
       - 'projects/**'
+      - '.github/workflows/render.yml'
   workflow_dispatch:
     inputs:
       project:
@@ -23,6 +24,11 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Install system libs for skia-python
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libegl1 libgl1 libfontconfig1
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
