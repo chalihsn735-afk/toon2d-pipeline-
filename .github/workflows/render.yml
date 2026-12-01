@@ -24,6 +24,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
 
       - name: Install system libs for skia-python
         run: |
@@ -49,7 +51,7 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             PROJ="${{ github.event.inputs.project }}"
           else
-            CHANGED=$(git diff --name-only HEAD~1 HEAD -- projects/ 2>/dev/null | head -n 1 || true)
+            CHANGED=$(git show --name-only --pretty="" HEAD -- projects/ 2>/dev/null | head -n 1 || true)
             if [ -n "$CHANGED" ]; then
               PROJ=$(echo "$CHANGED" | cut -d'/' -f2)
             else
